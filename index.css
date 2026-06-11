@@ -1,0 +1,244 @@
+/* ── GOOGLE FONTS ─────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@import "tailwindcss";
+
+/* ── DESIGN TOKENS ───────────────────────────── */
+:root {
+  --cream:    #F8F5F0;
+  --ivory:    #FDFBF8;
+  --pearl:    #EDE9E3;
+  --navy:     #0D1117;
+  --charcoal: #1C2128;
+  --slate:    #444C56;
+  --muted:    #768390;
+  --gold:     #B8963E;
+  --gold-light: #D4AF6A;
+  --gold-pale:  #F0E4C4;
+}
+
+/* ── RESET ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--ivory);
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--gold-pale); color: var(--navy); }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── CANVAS CONTAINER ────────────────────────── */
+#canvas-container {
+  display: none;
+}
+
+/* ── TYPOGRAPHY ──────────────────────────────── */
+.font-serif { font-family: 'Playfair Display', Georgia, serif; }
+.font-mono  { font-family: 'Space Mono', monospace; }
+
+/* ── OVERLINE LABEL ──────────────────────────── */
+.overline {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── GLASS PANELS (light) ────────────────────── */
+.panel {
+  background: rgba(253, 251, 248, 0.82);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(184, 150, 62, 0.15);
+  box-shadow: 0 4px 40px rgba(13,17,23,0.06), 0 1px 0 rgba(255,255,255,0.8) inset;
+}
+
+.panel-dark {
+  background: rgba(13, 17, 23, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.panel-gold {
+  background: rgba(248, 245, 240, 0.9);
+  border: 1px solid rgba(184, 150, 62, 0.25);
+  box-shadow: 0 0 0 1px rgba(184,150,62,0.08), 0 4px 24px rgba(184,150,62,0.08);
+}
+
+/* ── GRADIENT TEXT ───────────────────────────── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #8B6914 0%, #D4AF6A 45%, #8B6914 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-dark {
+  background: linear-gradient(180deg, #0D1117 0%, #444C56 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── DIVIDER ─────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-pale), transparent);
+}
+
+/* ── BUTTONS ─────────────────────────────────── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(212,175,106,0.15) 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-gold:hover::before { opacity: 1; }
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(13,17,23,0.3);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--navy);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 13px 32px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(13,17,23,0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── PRICING CARD ────────────────────────────── */
+.card {
+  background: var(--ivory);
+  border: 1px solid var(--pearl);
+  border-radius: 20px;
+  padding: 32px;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(184,150,62,0.3);
+  box-shadow: 0 20px 60px rgba(13,17,23,0.1), 0 0 0 1px rgba(184,150,62,0.1);
+}
+.card:hover::after { opacity: 1; }
+
+.card-featured {
+  background: var(--navy);
+  border-color: transparent;
+  color: white;
+}
+.card-featured .card-price { color: var(--gold-light); }
+.card-featured .card-name { color: white; }
+.card-featured .card-desc { color: rgba(255,255,255,0.5); }
+.card-featured .card-tag { color: rgba(255,255,255,0.3); }
+
+/* ── INPUT ───────────────────────────────────── */
+.input {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--pearl);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--navy);
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,150,62,0.1);
+}
+.input::placeholder { color: var(--muted); }
+
+/* ── STATUS DOT ──────────────────────────────── */
+@keyframes pulse-green { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.dot-live {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse-green 2s ease infinite;
+  display: inline-block;
+}
+
+/* ── FLOATING ────────────────────────────────── */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.float { animation: float 5s ease-in-out infinite; }
+
+/* ── SCENE INDICATOR ─────────────────────────── */
+@keyframes fade-in { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+.scene-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold-pale);
+  border: 1px solid rgba(184,150,62,0.25);
+  border-radius: 100px;
+  padding: 6px 14px;
+  animation: fade-in 0.6s ease both;
+}
+
+/* ── NAV ─────────────────────────────────────── */
+.nav-scrolled {
+  background: rgba(248, 245, 240, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(184,150,62,0.12);
+  box-shadow: 0 1px 20px rgba(13,17,23,0.05);
+}

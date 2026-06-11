@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catalogue & Solutions IA</title>
+  <style>
+    /* =========================================
+       CSS VARIABLES (THEMES)
+    ========================================= */
+    :root {
+      /* Dark Theme (Default) */
+      --bg-color: #050508;
+      --neon-blue: #00f3ff;
+      --neon-purple: #bc13fe;
+      --glass-bg: rgba(20, 20, 30, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #ffffff;
+      --text-muted: #a0a0b0;
+      --card-hover-shadow: rgba(0, 0, 0, 0.5);
+    }
+
+    body.light-mode {
+      /* Refined Light Theme (Plus doux et premium) */
+      --bg-color: #eef2f6; 
+      --neon-blue: #0066cc; 
+      --neon-purple: #7a00cc; 
+      --glass-bg: rgba(255, 255, 255, 0.85); 
+      --glass-border: rgba(0, 0, 0, 0.05);
+      --text-main: #1e2025; 
+      --text-muted: #5a6070;
+      --card-hover-shadow: rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor: none; /* Hide default cursor for custom neon cursor */
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    /* Page Fade-in on Load */
+    body {
+      animation: pageFadeIn 1.5s ease-in-out forwards;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* =========================================
+       CUSTOM NEON CURSOR
+    ========================================= */
+    #cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--neon-blue) 0%, transparent 80%);
+      box-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-purple);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: transform 0.1s ease-out, width 0.2s, height 0.2s;
+    }
+    #cursor.hovering {
+      width: 40px; height: 40px;
+      background: radial-gradient(circle, var(--neon-purple) 0%, transparent 80%);
+      box-shadow: 0 0 25px var(--neon-purple), 0 0 50px var(--neon-blue);
+    }
+    body.light-mode #cursor {
+      box-shadow: 0 0 10px var(--neon-blue);
+    }
+
+    /* =========================================
+       BACKGROUND CANVAS & CINEMATIC EFFECTS
+    ========================================= */
+    #canvas-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+    }
+    
+    .ambient-glow {
+      position: fixed;
+      top: 20%; left: 10%;
+      width: 40vw; height: 40vw;
+      background: var(--neon-purple);
+      filter: blur(150px);
+      opacity: 0.1;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+      animation: pulseGlow 10s infinite alternate;
+      transition: background 0.5s;
+    }
+    .ambient-glow.blue {
+      top: auto; bottom: 10%; left: auto; right: 10%;
+      background: var(--neon-blue);
+      animation-delay: -5s;
+    }
+    body.light-mode .ambient-glow {
+      opacity: 0.05;
+      filter: blur(100px);
+    }
+    @keyframes pulseGlow {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.05; }
+      100% { transform: scale(1.2) translate(50px, -50px); opacity: 0.15; }
+    }
+
+    /* =========================================
+       SCROLL ANIMATIONS
+    ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       LAYOUT & COMPONENTS
+    ========================================= */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: fixed;
+      width: 100%;
+      top: 0; z-index: 100;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.5s, border-color 0.5s;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neonFlicker 3s infinite alternate;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+    nav a:hover {
+      color: var(--neon-blue);
+      text-shadow: 0 0 10px var(--neon-blue);
+    }
+    body.light-mode nav a:hover {
+      text-shadow: none;
+      color: var(--neon-purple);
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .theme-toggle:hover {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+    }
+    body.light-mode .theme-toggle:hover {
+      box-shadow: none;
+      background: rgba(0, 102, 204, 0.1);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+      transition: text-shadow 0.5s;
+    }
+    body.light-mode .hero h1 {
+      text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      color: var(--text-main);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 15px 40px;
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      background: transparent;
+      border: 2px solid var(--neon-blue);
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+    }
+    body.light-mode .btn {
+      box-shadow: none;
+      border-color: var(--neon-blue);
+    }
+    .btn:hover {
+      background: var(--neon-blue);
+      color: #fff;
+      box-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+      transform: translateY(-2px);
+    }
+    body.light-mode .btn:hover {
+      box-shadow: 0 10px 20px rgba(0, 102, 204, 0.3);
+    }
+    .btn.purple {
+      border-color: var(--neon-purple);
+      box-shadow: 0 0 10px rgba(188, 19, 254, 0.2), inset 0 0 10px rgba(188, 19, 254, 0.1);
+    }
+    body.light-mode .btn.purple {
+      box-shadow: none;
+    }
+    .btn.purple:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple);
+    }
+    body.light-mode .btn.purple:hover {
+      box-shadow: 0 10px 20px rgba(122, 0, 204, 0.3);
+    }
+
+    /* Search Bar */
+    .search-container {
+      margin: 80px 0 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .search-bar {
+      width: 100%;
+      max-width: 500px;
+      padding: 15px 25px;
+      border-radius: 30px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      color: var(--text-main);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s, background 0.5s, color 0.5s;
+    }
+    .search-bar:focus {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+    }
+    body.light-mode .search-bar:focus {
+      box-shadow: 0 0 15px rgba(0, 102, 204, 0.1);
+    }
+
+    /* Service Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 100px;
+    }
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s, background 0.5s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at center, rgba(188, 19, 254, 0.05) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(188, 19, 254, 0.5);
+      box-shadow: 0 15px 30px var(--card-hover-shadow), 0 0 20px rgba(188, 19, 254, 0.2);
+    }
+    body.light-mode .card:hover {
+      border-color: rgba(122, 0, 204, 0.3);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: var(--neon-blue);
+      transition: color 0.5s;
+    }
+    .card .price {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+    .card .price span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .card p {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 3rem; 
+      text-transform: uppercase; 
+      text-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--text-main);
+      transition: color 0.5s, text-shadow 0.5s;
+    }
+    body.light-mode .section-title {
+      text-shadow: none;
+      color: var(--text-main);
+    }
+
+    /* CSS Animated Robot */
+    .robot-container {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 50px 0;
+    }
+    .robot {
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+    .robot-head {
+      width: 80px; height: 60px;
+      background: var(--glass-bg);
+      border: 2px solid var(--neon-blue);
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+      backdrop-filter: blur(5px);
+      transition: border-color 0.5s, background 0.5s;
+    }
+    body.light-mode .robot-head { box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    .robot-eye {
+      position: absolute;
+      top: 20px;
+      width: 15px; height: 8px;
+      background: var(--neon-blue);
+      border-radius: 10px;
+      box-shadow: 0 0 10px var(--neon-blue);
+      animation: blink 3s infinite;
+      transition: background 0.5s, box-shadow 0.5s;
+    }
+    body.light-mode .robot-eye { box-shadow: none; }
+    .robot-eye.left { left: 15px; }
+    .robot-eye.right { right: 15px; }
+    .robot-body {
+      width: 60px; height: 70px;
+      background: var(--glass-bg);
+      border: 2px solid var(--neon-purple);
+      border-radius: 15px;
+      margin: 10px auto 0;
+      position: relative;
+      box-shadow: 0 0 20px rgba(188, 19, 254, 0.3);
+      transition: border-color 0.5s, background 0.5s;
+    }
+    body.light-mode .robot-body { box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    .robot-arm {
+      position: absolute;
+      top: 10px;
+      width: 15px; height: 50px;
+      background: transparent;
+      border: 2px solid var(--neon-blue);
+      border-radius: 10px;
+      transform-origin: top center;
+      transition: border-color 0.5s;
+    }
+    .robot-arm.left {
+      left: -25px;
+      transform: rotate(20deg);
+    }
+    .robot-arm.right {
+      right: -25px;
+      transform: rotate(-20deg);
+      animation: wave 2s infinite alternate;
+    }
+
+    /* Floating WhatsApp Button (Bottom Right) */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 35px;
+      box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+      z-index: 1000;
+      text-decoration: none;
+      animation: pulseWhatsApp 2s infinite;
+      transition: transform 0.3s ease;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+    }
+    .whatsapp-btn svg {
+      width: 35px; height: 35px; fill: currentColor;
+    }
+    @keyframes pulseWhatsApp {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* =========================================
+       CHATBOT AI WIDGET (Bottom Left)
+    ========================================= */
+    .chatbot-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease;
+      animation: pulseWhatsApp 3s infinite alternate; /* Reusing pulse animation */
+    }
+    .chatbot-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .chatbot-container {
+      position: fixed;
+      bottom: 110px;
+      left: 30px;
+      width: 350px;
+      height: 480px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(20px) scale(0.9);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+    body.light-mode .chatbot-container {
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    .chatbot-container.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .chatbot-header {
+      padding: 15px 20px;
+      background: rgba(0,0,0,0.3);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    body.light-mode .chatbot-header {
+      background: rgba(0,0,0,0.05);
+    }
+    .chatbot-title {
+      font-weight: bold;
+      color: var(--neon-blue);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chatbot-title span {
+      width: 8px; height: 8px;
+      background: #00ff00;
+      border-radius: 50%;
+      box-shadow: 0 0 5px #00ff00;
+      animation: blink 2s infinite;
+    }
+    .chatbot-close {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 18px;
+    }
+    
+    .chatbot-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    /* Hide scrollbar for messages */
+    .chatbot-messages::-webkit-scrollbar { width: 5px; }
+    .chatbot-messages::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 5px; }
+
+    .chat-message {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 15px;
+      font-size: 14px;
+      line-height: 1.4;
+      animation: messageFadeIn 0.3s ease;
+    }
+    @keyframes messageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chat-message.bot {
+      align-self: flex-start;
+      background: rgba(0, 243, 255, 0.1);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      border-bottom-left-radius: 5px;
+    }
+    body.light-mode .chat-message.bot {
+      background: rgba(0, 102, 204, 0.1);
+      border-color: rgba(0, 102, 204, 0.2);
+    }
+    .chat-message.user {
+      align-self: flex-end;
+      background: rgba(188, 19, 254, 0.2);
+      border: 1px solid rgba(188, 19, 254, 0.3);
+      border-bottom-right-radius: 5px;
+    }
+    body.light-mode .chat-message.user {
+      background: rgba(122, 0, 204, 0.15);
+      border-color: rgba(122, 0, 204, 0.2);
+    }
+    
+    .chatbot-options {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid var(--glass-border);
+      background: rgba(0,0,0,0.1);
+    }
+    body.light-mode .chatbot-options {
+      background: rgba(255,255,255,0.5);
+    }
+    .chatbot-options p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .chatbot-options button {
+      padding: 10px 15px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 13px;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .chatbot-options button:hover {
+      background: rgba(0, 243, 255, 0.1);
+      border-color: var(--neon-blue);
+      transform: translateX(5px);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes wave {
+      0% { transform: rotate(-20deg); }
+      100% { transform: rotate(-100deg); }
+    }
+    @keyframes blink {
+      0%, 96%, 98% { transform: scaleY(1); }
+      97%, 99% { transform: scaleY(0.1); }
+    }
+    @keyframes neonFlicker {
+      0%, 100% { opacity: 1; text-shadow: 0 0 10px var(--neon-blue); }
+      50% { opacity: 0.8; text-shadow: 0 0 5px var(--neon-blue); }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px;
+      border-top: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      margin-top: 50px;
+      transition: background 0.5s, border-color 0.5s;
+    }
+    footer p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      nav ul { display: none; }
+      .robot-container { height: 200px; transform: scale(0.8); }
+      .whatsapp-btn { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+      .whatsapp-btn svg { width: 28px; height: 28px; }
+      .chatbot-btn { bottom: 20px; left: 20px; width: 50px; height: 50px; font-size: 20px; }
+      .chatbot-container { width: 90vw; left: 5vw; bottom: 85px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+
+  <!-- Cinematic Workflow Backgrounds -->
+  <canvas id="canvas-bg"></canvas>
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow blue"></div>
+
+  <!-- Floating WhatsApp Button (Right) -->
+  <a href="https://wa.me/213000000000" target="_blank" class="whatsapp-btn hover-target" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <!-- Floating AI Chatbot Button (Left) -->
+  <button class="chatbot-btn hover-target" onclick="toggleChat()" aria-label="Ouvrir l'assistant IA">
+    🤖
+  </button>
+
+  <!-- AI Chatbot Interface -->
+  <div class="chatbot-container" id="chatbotContainer">
+    <div class="chatbot-header">
+      <div class="chatbot-title"><span></span> Agent IA Neural</div>
+      <button class="chatbot-close hover-target" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="chat-message bot">
+        Bonjour ! Je suis l'Agent IA de l'agence. En quoi puis-je vous aider aujourd'hui ?
+      </div>
+    </div>
+    <div class="chatbot-options" id="chatbotOptions">
+      <p>Sélectionnez une question :</p>
+      <button class="hover-target" onclick="askBot('tarifs', 'Quels sont vos tarifs ?')">💸 Quels sont vos tarifs ?</button>
+      <button class="hover-target" onclick="askBot('whatsapp', 'Comment fonctionne l\'Automation WhatsApp ?')">📱 Comment fonctionne l'Automation WhatsApp ?</button>
+      <button class="hover-target" onclick="askBot('landing', 'Qu\'est-ce qu\'une Landing Page ?')">🌐 Qu'est-ce qu'une Landing Page ?</button>
+      <button class="hover-target" onclick="askBot('deploiement', 'Cloud ou Local, que choisir ?')">☁️ Cloud ou Local, que choisir ?</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Neural.AI</div>
+    <nav>
+      <ul>
+        <li><a href="#services" class="hover-target">Catalogue</a></li>
+        <li><a href="#infrastructure" class="hover-target">Déploiement</a></li>
+        <li><a href="#pricing" class="hover-target">Packs</a></li>
+        <li>
+          <button class="theme-toggle hover-target" onclick="toggleTheme()" id="themeBtn">Mode Clair</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container reveal active">
+    <h1>Automatisation IA Haut de Gamme</h1>
+    <p>Des agents IA et des workflows intelligents qui transforment votre entreprise en une machine autonome.</p>
+    <button class="btn hover-target" onclick="contactWhatsApp()">Démarrer la Transformation</button>
+  </section>
+
+  <!-- Search Bar -->
+  <div class="container reveal">
+    <div class="search-container">
+      <input type="text" id="searchInput" class="search-bar hover-target" placeholder="Rechercher une solution (ex: Telegram, Landing)..." onkeyup="filterServices()">
+    </div>
+  </div>
+
+  <!-- Services Grid -->
+  <section class="container" id="services">
+    <div class="reveal">
+      <h2 class="section-title">Catalogue des Solutions IA</h2>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <div class="card reveal service-card" data-name="Bot Telegram Intelligent" data-desc="Support client 24/7, qualification de leads.">
+        <h3>Bot Telegram Intelligent</h3>
+        <div class="price">300 €<span> ≈ 46 500 DA</span></div>
+        <p>Support client 24/7, qualification de leads, envoi de fichiers/médias automatisé et gestion de communauté.</p>
+        <button class="btn hover-target" onclick="contactWhatsApp()">Déployer</button>
+      </div>
+      <div class="card reveal service-card" data-name="Automation WhatsApp" data-desc="Interaction directe sur WhatsApp Business.">
+        <h3>Automation WhatsApp</h3>
+        <div class="price">500 €<span> ≈ 77 500 DA</span></div>
+        <p>Interaction directe sur WhatsApp Business : gestion de catalogue, relances automatisées et réponses instantanées.</p>
+        <button class="btn hover-target" onclick="contactWhatsApp()">Déployer</button>
+      </div>
+      <div class="card reveal service-card" data-name="Agent Email Autonome" data-desc="Triage de boîte mail, analyse de sentiment.">
+        <h3>Agent Email Autonome</h3>
+        <div class="price">400 €<span> ≈ 62 000 DA</span></div>
+        <p>Triage de boîte mail, analyse de sentiment, génération automatique de réponses (factures, rendez-vous, support N1).</p>
+        <button class="btn hover-target" onclick="contactWhatsApp()">Déployer</button>
+      </div>
+      <div class="card reveal service-card" data-name="Chatbot pour Site Web" data-desc="Widget IA conversationnel connecté.">
+        <h3>Chatbot pour Site Web</h3>
+        <div class="price">350 €<span> ≈ 54 250 DA</span></div>
+        <p>Widget IA conversationnel connecté à une base de connaissances pour guider et capturer les informations des visiteurs.</p>
+        <button class="btn hover-target" onclick="contactWhatsApp()">Déployer</button>
+      </div>
+      <div class="card reveal service-card" data-name="Création de Landing Page" data-desc="Conception et développement optimisée.">
+        <h3>Création de Landing Page</h3>
+        <div class="price">250 €<span> ≈ 38 750 DA</span></div>
+        <p>Conception et développement d'une page de capture ou de vente optimisée pour la conversion, UI/UX moderne et responsive.</p>
+        <button class="btn hover-target" onclick="contactWhatsApp()">Déployer</button>
+      </div>
+      <div class="card reveal service-card" data-name="Assistant Contenu Viral" data-desc="Générateur automatique de scripts.">
+        <h3>Assistant Contenu Viral</h3>
+        <div class="price">300 €<span> ≈ 46 500 DA</span></div>
+        <p>Générateur automatique de scripts (TikTok, Reels), briefs de contenu, posts LinkedIn/Instagram basés sur les tendances IA.</p>
+        <button class="btn hover-target" onclick="contactWhatsApp()">Déployer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Robot Section -->
+  <section class="container reveal">
+    <div class="robot-container">
+      <div class="robot">
+        <div class="robot-head hover-target">
+          <div class="robot-eye left"></div>
+          <div class="robot-eye right"></div>
+        </div>
+        <div class="robot-body">
+          <div class="robot-arm left"></div>
+          <div class="robot-arm right"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infrastructure Section -->
+  <section class="pricing-section container reveal" id="infrastructure" style="padding-bottom: 50px;">
+    <h2 class="section-title" style="color: var(--neon-blue);">Options de Déploiement</h2>
+    <div class="services-grid" style="margin-top: 40px; margin-bottom: 40px;">
+      <div class="card reveal">
+        <h3>Déploiement Cloud</h3>
+        <div class="price" style="font-size: 24px;">100 € - 150 €</div>
+        <p style="color: var(--neon-blue); margin-bottom: 10px;">(15 500 DA - 23 250 DA)</p>
+        <p>Configuration et mise en ligne complète sur Hostinger pour une disponibilité à 99.9%.</p>
+        <p style="font-size: 12px; color: var(--text-muted);">Abonnement Hostinger à la charge du client : ~5€ à 15€/mois</p>
+      </div>
+      <div class="card reveal">
+        <h3>Déploiement Local</h3>
+        <div class="price" style="font-size: 24px;">150 € - 300 €</div>
+        <p style="color: var(--neon-blue); margin-bottom: 10px;">(23 250 DA - 46 500 DA)</p>
+        <p>Installation sécurisée directement sur l'infrastructure ou les machines du client (Docker).</p>
+        <p style="font-size: 12px; color: var(--text-muted);">Aucun coût d'abonnement cloud mensuel (Hébergement 100% gratuit).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packs Section -->
+  <section class="pricing-section container reveal" id="pricing" style="padding-top: 0;">
+    <h2 class="section-title">Formules Clés en Main</h2>
+    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 40px;">
+      Packs recommandés pour une intégration complète et immédiate.
+    </p>
+    <div class="services-grid">
+      <div class="card reveal" style="border-color: rgba(188, 19, 254, 0.3);">
+        <h3 style="color: var(--neon-purple);">Pack Visibilité & Trafic</h3>
+        <div class="price">750 €<span> ≈ 116 250 DA</span></div>
+        <p style="text-align: left;">Inclus :</p>
+        <ul style="text-align: left; margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 14px; line-height: 2;">
+          <li>Landing Page</li>
+          <li>Assistant Contenu Viral</li>
+          <li>Bot Telegram</li>
+        </ul>
+        <button class="btn purple hover-target" onclick="contactWhatsApp()">Sélectionner</button>
+      </div>
+      <div class="card reveal" style="border-color: rgba(188, 19, 254, 0.8); box-shadow: 0 0 20px rgba(188, 19, 254, 0.2);">
+        <h3 style="color: var(--neon-purple);">Pack Omnicanal Entreprise</h3>
+        <div class="price">1 300 €<span> ≈ 201 500 DA</span></div>
+        <p style="text-align: left;">Inclus :</p>
+        <ul style="text-align: left; margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 14px; line-height: 2;">
+          <li>Landing Page</li>
+          <li>WhatsApp Business</li>
+          <li>Agent Email</li>
+          <li>Assistant Contenu</li>
+        </ul>
+        <button class="btn purple hover-target" onclick="contactWhatsApp()">Sélectionner</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Neural.AI Future Systems. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    /* =========================================
+       WHATSAPP LINK FOR ALL BUTTONS
+    ========================================= */
+    function contactWhatsApp() {
+      // Modify this phone number as needed
+      window.open('https://wa.me/213000000000', '_blank');
+    }
+
+    /* =========================================
+       THEME TOGGLE
+    ========================================= */
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const btn = document.getElementById('themeBtn');
+      if (document.body.classList.contains('light-mode')) {
+        btn.textContent = "Mode Sombre";
+      } else {
+        btn.textContent = "Mode Clair";
+      }
+    }
+
+    /* =========================================
+       AI CHATBOT WIDGET LOGIC
+    ========================================= */
+    function toggleChat() {
+      const chat = document.getElementById('chatbotContainer');
+      chat.classList.toggle('open');
+    }
+
+    // Base de connaissances du chatbot (Script de Q&A)
+    const botResponses = {
+      'tarifs': "Nos services à la carte commencent à 250 € (38 750 DA) pour une Landing Page. Nous proposons également des Packs complets allant de 750 € à 1 300 €. Vous pouvez consulter notre section 'Catalogue' pour le détail.",
+      'whatsapp': "L'Automation WhatsApp permet de connecter une IA directement à votre numéro professionnel. Elle peut gérer votre catalogue, répondre aux clients instantanément 24/7 et faire des relances automatiques.",
+      'landing': "Une Landing Page est une page web conçue spécifiquement pour transformer vos visiteurs en clients (capture d'emails, prise de rendez-vous, ou vente directe). Nous optimisons l'UI/UX pour maximiser la conversion.",
+      'deploiement': "Le Cloud (Hostinger) est idéal pour une disponibilité garantie à 99.9% avec des frais mensuels minimes. Le déploiement Local (Docker) s'installe directement sur vos machines, sans abonnement cloud par la suite."
+    };
+
+    function askBot(questionKey, questionText) {
+      const messagesContainer = document.getElementById('chatbotMessages');
+      const optionsContainer = document.getElementById('chatbotOptions');
+      
+      // Cache les options temporairement
+      optionsContainer.style.pointerEvents = 'none';
+      optionsContainer.style.opacity = '0.5';
+
+      // 1. Ajouter le message de l'utilisateur
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-message user';
+      userMsg.innerText = questionText;
+      messagesContainer.appendChild(userMsg);
+
+      // Auto-scroll
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      // 2. Simuler le temps de réflexion de l'IA
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'chat-message bot';
+        
+        // Si c'est la dernière question posée, on ajoute un petit call-to-action
+        let response = botResponses[questionKey];
+        if(Math.random() > 0.5) {
+          response += " Souhaitez-vous en discuter sur WhatsApp ?";
+        }
+        
+        botMsg.innerText = response;
+        messagesContainer.appendChild(botMsg);
+        
+        // Auto-scroll
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        // Réactive les options
+        optionsContainer.style.pointerEvents = 'auto';
+        optionsContainer.style.opacity = '1';
+      }, 800); // 800ms de "réflexion"
+    }
+
+    /* =========================================
+       CUSTOM CURSOR
+    ========================================= */
+    const cursor = document.getElementById('cursor');
+    const hoverTargets = document.querySelectorAll('.hover-target, button, a, input');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Add cursor hover effect dynamically to current and future elements
+    document.body.addEventListener('mouseover', (e) => {
+      if(e.target.closest('.hover-target') || e.target.closest('button') || e.target.closest('a') || e.target.tagName === 'INPUT') {
+        cursor.classList.add('hovering');
+      }
+    });
+    document.body.addEventListener('mouseout', (e) => {
+      if(e.target.closest('.hover-target') || e.target.closest('button') || e.target.closest('a') || e.target.tagName === 'INPUT') {
+        cursor.classList.remove('hovering');
+      }
+    });
+
+    /* =========================================
+       SCROLL ANIMATIONS (INTERSECTION OBSERVER)
+    ========================================= */
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    /* =========================================
+       LIVE SEARCH FILTER
+    ========================================= */
+    function filterServices() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.service-card');
+      
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        const desc = card.getAttribute('data-desc').toLowerCase();
+        if(name.includes(input) || desc.includes(input)) {
+          card.style.display = 'block';
+          card.style.animation = 'pageFadeIn 0.5s forwards';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    /* =========================================
+       WORKFLOW BACKGROUND (CANVAS NEURAL NET)
+    ========================================= */
+    const canvas = document.getElementById('canvas-bg');
+    const ctx = canvas.getContext('2d');
+    let width, height, nodes;
+
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      nodes = [];
+      const nodeCount = Math.floor((width * height) / 15000); // Responsive count
+      
+      for(let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          size: Math.random() * 2 + 1,
+          color: Math.random() > 0.5 ? 'var(--neon-blue)' : 'var(--neon-purple)',
+          actualColor: Math.random() > 0.5 ? '#00f3ff' : '#bc13fe'
+        });
+      }
+    }
+
+    function drawWorkflows() {
+      ctx.clearRect(0, 0, width, height);
+      
+      // Update theme opacity dynamically
+      const isLight = document.body.classList.contains('light-mode');
+      const connectionOpacity = isLight ? 0.05 : 0.15;
+      const nodeOpacity = isLight ? 0.3 : 0.6;
+
+      // Draw connections (edges)
+      for(let i = 0; i < nodes.length; i++) {
+        for(let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.strokeStyle = isLight ? '#0066cc' : nodes[i].actualColor;
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = (1 - dist / 150) * connectionOpacity;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw Agents (nodes)
+      nodes.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        
+        // Wrap edges
+        if(p.x < 0) p.x = width;
+        if(p.x > width) p.x = 0;
+        if(p.y < 0) p.y = height;
+        if(p.y > height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? '#0066cc' : p.actualColor;
+        ctx.globalAlpha = nodeOpacity;
+        ctx.fill();
+        
+        // Draw a pulse ring around some agents
+        if (Math.random() > 0.99) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 5, 0, Math.PI * 2);
+          ctx.strokeStyle = isLight ? '#0066cc' : p.actualColor;
+          ctx.globalAlpha = nodeOpacity * 0.5;
+          ctx.stroke();
+        }
+      });
+
+      requestAnimationFrame(drawWorkflows);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    drawWorkflows();
+
+  </script>
+</body>
+</html>

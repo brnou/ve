@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulaire de commande - Demandez votre solution IA personnalisée.">
+  <title>Passer Commande | AI Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/order.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+
+  <!-- Background -->
+  <canvas id="canvas-bg"></canvas>
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow blue"></div>
+
+  <!-- Floating 3D Elements -->
+  <div class="floating-icons-container">
+    <img src="assets/robot.png" class="float-icon float-4" alt="3D Robot" style="top:20%;left:5%;width:150px;">
+    <img src="assets/brain.png" class="float-icon float-5" alt="3D Brain" style="bottom:15%;right:5%;width:140px;">
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo hover-target">AI Agency</a>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="hover-target">← Retour au site</a></li>
+        <li>
+          <button class="theme-toggle hover-target" id="themeBtn">☀️ Light</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="order-page">
+    <!-- Page Title -->
+    <section class="order-hero reveal">
+      <h1>Passer <span class="text-gradient">Commande</span></h1>
+      <p>Remplissez le formulaire ci-dessous pour recevoir votre fiche technique par email. Notre équipe vous contactera dans les 24h.</p>
+    </section>
+
+    <!-- Order Form -->
+    <section class="order-form-section container reveal">
+      <form id="orderForm" action="https://formsubmit.co/benaissa.rania145@gmail.com" method="POST">
+        
+        <!-- FormSubmit Config -->
+        <input type="hidden" name="_subject" value="🚀 Nouvelle Commande - AI Agency">
+        <input type="hidden" name="_template" value="box">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="">
+        <input type="text" name="_honey" style="display:none">
+
+        <div class="form-grid">
+          <!-- Left Column -->
+          <div class="form-column">
+            <h2 class="form-section-title">📋 Informations Personnelles</h2>
+
+            <div class="form-group">
+              <label for="lastName">Nom *</label>
+              <input type="text" id="lastName" name="Nom" required placeholder="Ex: Benaissa">
+            </div>
+
+            <div class="form-group">
+              <label for="firstName">Prénom *</label>
+              <input type="text" id="firstName" name="Prénom" required placeholder="Ex: Rania">
+            </div>
+
+            <div class="form-group">
+              <label for="clientEmail">Email *</label>
+              <input type="email" id="clientEmail" name="Email" required placeholder="votre@email.com">
+              <input type="hidden" name="_cc" id="ccField" value="">
+            </div>
+
+            <div class="form-group">
+              <label for="clientPhone">Téléphone</label>
+              <input type="tel" id="clientPhone" name="Téléphone" placeholder="Ex: 06 XX XX XX XX">
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="form-column">
+            <h2 class="form-section-title">🤖 Service Demandé</h2>
+
+            <div class="form-group">
+              <label for="serviceSelect">Choisir un service *</label>
+              <select id="serviceSelect" name="Service Choisi" required>
+                <option value="" disabled selected>-- Sélectionnez un service --</option>
+                <option value="Bot Telegram Intelligent - 300€">Bot Telegram Intelligent — 300 €</option>
+                <option value="Automation WhatsApp - 450€">Automation WhatsApp — 450 €</option>
+                <option value="Agent Email Autonome - 250€">Agent Email Autonome — 250 €</option>
+                <option value="Chatbot pour Site Web - 350€">Chatbot pour Site Web — 350 €</option>
+                <option value="Création de Landing Page - 250€">Création de Landing Page — 250 €</option>
+                <option value="Assistant Contenu Viral - 300€">Assistant Contenu Viral — 300 €</option>
+                <option value="Création de Site Web - 280€">Création de Site Web — 280 €</option>
+                <option value="Service Personnalisé">🛠️ Service Personnalisé (sur mesure)</option>
+              </select>
+            </div>
+
+            <!-- Custom Service Description (hidden by default) -->
+            <div class="form-group" id="customServiceGroup" style="display: none;">
+              <label for="customService">Décrivez votre projet *</label>
+              <textarea id="customService" name="Description Service Personnalisé" rows="4" placeholder="Décrivez en détail le service IA que vous souhaitez..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="deployType">Type de déploiement</label>
+              <select id="deployType" name="Type de Déploiement">
+                <option value="Cloud (Hostinger)">☁️ Cloud (Hostinger) — 2.99€ à 9.99€/mois</option>
+                <option value="Local (Docker - Gratuit)">🏠 Local (Docker) — Gratuit</option>
+                <option value="Non décidé">❓ Je ne sais pas encore</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message supplémentaire</label>
+              <textarea id="message" name="Message" rows="3" placeholder="Des détails, des questions, ou un budget particulier..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="order-summary-card reveal" id="summaryCard">
+          <h3>📄 Résumé de votre demande</h3>
+          <div class="summary-grid">
+            <div><strong>Client :</strong> <span id="summaryName">—</span></div>
+            <div><strong>Email :</strong> <span id="summaryEmail">—</span></div>
+            <div><strong>Service :</strong> <span id="summaryService">—</span></div>
+            <div><strong>Déploiement :</strong> <span id="summaryDeploy">—</span></div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+          <button type="submit" class="btn hover-target" id="submitBtn">
+            🚀 Envoyer la Demande
+          </button>
+          <a href="https://wa.me/213657542565" target="_blank" class="btn purple hover-target">
+            💬 Contacter sur WhatsApp
+          </a>
+        </div>
+      </form>
+    </section>
+
+    <!-- Trust Info -->
+    <section class="trust-section container reveal">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">🔒</span>
+          <h4>Données Sécurisées</h4>
+          <p>Vos informations sont chiffrées et ne seront jamais partagées.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          <h4>Réponse Rapide</h4>
+          <p>Notre équipe vous contacte dans les 24h suivant votre demande.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🎯</span>
+          <h4>Sur Mesure</h4>
+          <p>Chaque solution est adaptée à vos besoins spécifiques.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 AI Agency — Propulsé par l'Intelligence Artificielle</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>
